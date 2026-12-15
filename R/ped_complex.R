@@ -1,32 +1,36 @@
 #' Complex pedigree structures
 #'
-#' Functions for creating a selection of pedigrees that are awkward to construct
-#' from scratch or with the simple structures described in [ped_basic].
+#' Functions for creating a selection of pedigrees that are awkward to construct from
+#' scratch or with the simple structures described in [ped_basic].
 #'
-#' The function `doubleCousins` returns a pedigree linking two individuals who
-#' are simultaneous paternal and maternal cousins. More precisely, they are:
+#' The function `doubleCousins` returns a pedigree linking two individuals who are
+#' simultaneous paternal and maternal cousins. More precisely, they are:
 #'
 #' * paternal (full or half) cousins of type (`degree1`, `removal1`)
 #'
 #' * maternal (full or half) cousins of type (`degree2`, `removal2`).
 #'
-#' For convenience, a wrapper `doubleFirstCousins` is provided for the most
-#' common case, double first cousins.
+#' For convenience, the wrapper `doubleFirstCousins` is provided for the most common case,
+#' double first cousins.
 #'
 #' `quadHalfFirstCousins` produces a pedigree with quadruple half first cousins.
 #'
 #' `fullSibMating` crosses full sibs consecutively `n` times.
 #'
-#' `halfSibStack` produces a breeding scheme where the two individuals in the
-#' final generation are simultaneous half k'th cousins, for each `k =
-#' 0,...,n-1`.
+#' `halfSibStack` produces a breeding scheme where the two individuals in the final
+#' generation are simultaneous half k'th cousins, for each `k = 0,...,n-1`.
 #'
-#' `halfSibTriangle` produces a triangular pedigree in which every pair of
-#' parents are half siblings.
+#' `halfSibTriangle(g)` produces a triangular pedigree with `g` generations (including the
+#' founder generation), in which all matings after the founder generation are between half
+#' siblings.
+#'
+#' `halfSibCircular(g, width)` produces a circular mating scheme with `width` individuals
+#' in each generation, where all matings after the founder generation are between half
+#' siblings.
 #'
 #' @param degree1,degree2,removal1,removal2 Nonnegative integers.
-#' @param half1,half2 Logicals, indicating if the fathers (resp. mothers) should
-#'   be full or half cousins.
+#' @param half1,half2 Logicals, indicating if the fathers (resp. mothers) should be full
+#'   or half cousins.
 #' @param child A logical: Should a child be added to the double cousins?
 #' @param n A positive integer indicating the number of crossings.
 #'
@@ -255,4 +259,26 @@ halfSibTriangle = function(g) {
   mid = ifelse(sex == 1, par2, par1)
 
   ped(id = id, fid = fid, mid = mid, sex = sex, verbose = FALSE)
+}
+
+#' @rdname ped_complex
+#' @param width An even integer >= 4; the number of individuals per generation.
+#' @export
+halfSibCircular = function(g, width = 4) {
+  if(!isCount(g))
+    stop2("`g` must be a positive integer")
+  if(!isCount(width, minimum = 4) || width %% 2 != 0)
+    stop2("`width` must be an even integer >= 4")
+
+  # Consecutive parents, wrapping around at the end of each generation
+  p = seq_len(width*g)
+  q = p + ifelse(p %% width == 0, 1-width, 1)
+
+  # Assign parents according to sex
+  fid = c(rep(0, width), ifelse(p %% 2 == 1, p, q))
+  mid = c(rep(0, width), ifelse(p %% 2 == 0, p, q))
+
+  N = width*(g+1)
+  ped(id = seq_len(N), fid = fid, mid = mid, sex = rep_len(1:2, N),
+      validate = FALSE, reorder = FALSE, verbose = FALSE)
 }

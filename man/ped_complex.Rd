@@ -8,6 +8,7 @@
 \alias{fullSibMating}
 \alias{halfSibStack}
 \alias{halfSibTriangle}
+\alias{halfSibCircular}
 \title{Complex pedigree structures}
 \usage{
 doubleCousins(
@@ -29,46 +30,55 @@ fullSibMating(n)
 halfSibStack(n)
 
 halfSibTriangle(g)
+
+halfSibCircular(g, width = 4)
 }
 \arguments{
 \item{degree1, degree2, removal1, removal2}{Nonnegative integers.}
 
-\item{half1, half2}{Logicals, indicating if the fathers (resp. mothers) should
-be full or half cousins.}
+\item{half1, half2}{Logicals, indicating if the fathers (resp. mothers) should be full
+or half cousins.}
 
 \item{child}{A logical: Should a child be added to the double cousins?}
 
 \item{n}{A positive integer indicating the number of crossings.}
 
 \item{g}{A positive integer; the number of generations.}
+
+\item{width}{An even integer >= 4; the number of individuals per generation.}
 }
 \value{
 A \code{\link{ped}} object.
 }
 \description{
-Functions for creating a selection of pedigrees that are awkward to construct
-from scratch or with the simple structures described in \link{ped_basic}.
+Functions for creating a selection of pedigrees that are awkward to construct from
+scratch or with the simple structures described in \link{ped_basic}.
 }
 \details{
-The function \code{doubleCousins} returns a pedigree linking two individuals who
-are simultaneous paternal and maternal cousins. More precisely, they are:
+The function \code{doubleCousins} returns a pedigree linking two individuals who are
+simultaneous paternal and maternal cousins. More precisely, they are:
 \itemize{
 \item paternal (full or half) cousins of type (\code{degree1}, \code{removal1})
 \item maternal (full or half) cousins of type (\code{degree2}, \code{removal2}).
 }
 
-For convenience, a wrapper \code{doubleFirstCousins} is provided for the most
-common case, double first cousins.
+For convenience, the wrapper \code{doubleFirstCousins} is provided for the most common case,
+double first cousins.
 
 \code{quadHalfFirstCousins} produces a pedigree with quadruple half first cousins.
 
 \code{fullSibMating} crosses full sibs consecutively \code{n} times.
 
-\code{halfSibStack} produces a breeding scheme where the two individuals in the
-final generation are simultaneous half k'th cousins, for each \verb{k = 0,...,n-1}.
+\code{halfSibStack} produces a breeding scheme where the two individuals in the final
+generation are simultaneous half k'th cousins, for each \verb{k = 0,...,n-1}.
 
-\code{halfSibTriangle} produces a triangular pedigree in which every pair of
-parents are half siblings.
+\code{halfSibTriangle(g)} produces a triangular pedigree with \code{g} generations (including the
+founder generation), in which all matings after the founder generation are between half
+siblings.
+
+\code{halfSibCircular(g, width)} produces a circular mating scheme with \code{width} individuals
+in each generation, where all matings after the founder generation are between half
+siblings.
 }
 \examples{
 
