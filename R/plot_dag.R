@@ -49,8 +49,10 @@
   DENS = annotation$densvec %||% rep(0, n)
   LWD = annotation$lwdvec %||% rep(1, n)
 
-  # Set user coordinates
-  par(mar = scaling$mar, usr = scaling$usr, xpd = TRUE)
+  # Set margins and user coordinates separately
+  # Needed for gridGraphics compatibility, e.g. for conversion to a grob
+  par(mar = scaling$mar, xpd = TRUE)
+  par(usr = scaling$usr)
 
   # Symbol radii
   boxw = scaling$boxw

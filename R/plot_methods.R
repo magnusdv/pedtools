@@ -753,8 +753,10 @@ NULL
   if (length(LWD) == 1)
     LWD = rep(LWD, n)
 
-  # Set user coordinates
-  par(mar = scaling$mar, usr = scaling$usr, xpd = TRUE)
+  # Set margins and user coordinates separately
+  # Needed for gridGraphics compatibility, e.g. for conversion to a grob
+  par(mar = scaling$mar, xpd = TRUE)
+  par(usr = scaling$usr)
 
   # Shapes
   POLYS = list(list(x = c(0, -0.5, 0, 0.5), y = c(0, 0.5, 1, 0.5)), # diamond
@@ -780,8 +782,9 @@ NULL
   cl = col(sp)[sp > 0]
   rw = row(sp)[sp > 0]
   tmpy = rw + boxh/2
-  segments(pos[cbind(rw, cl)]     + boxw/2, tmpy,
-           pos[cbind(rw, cl + 1)] - boxw/2, tmpy)
+  if(length(rw))
+    segments(pos[cbind(rw, cl)]     + boxw/2, tmpy,
+             pos[cbind(rw, cl + 1)] - boxw/2, tmpy)
 
   # Double line for consanguineous marriage
   if(any(sp == 2)) {
