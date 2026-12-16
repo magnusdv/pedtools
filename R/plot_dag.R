@@ -49,11 +49,10 @@
   DENS = annotation$densvec %||% rep(0, n)
   LWD = annotation$lwdvec %||% rep(1, n)
 
-  # Set user coordinates. Use plot.window() rather than par(usr = ) so that
-  # the plot can be replayed by gridGraphics (e.g. for conversion to a grob)
+  # Set margins and user coordinates separately
+  # Needed for gridGraphics compatibility, e.g. for conversion to a grob
   par(mar = scaling$mar, xpd = TRUE)
-  plot.window(xlim = scaling$usr[1:2], ylim = scaling$usr[3:4],
-              xaxs = "i", yaxs = "i")
+  par(usr = scaling$usr)
 
   # Symbol radii
   boxw = scaling$boxw
