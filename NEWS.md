@@ -1,3 +1,16 @@
+# pedtools 2.12.1
+
+## New features
+
+* New function `halfSibCircular()` for constructing pedigrees with circular half-sib mating.
+* The pedigree constructor now checks for missing IDs and the illegal name "0".
+* Improved label folding by `smartfold()`.
+
+## Other
+
+* Pedigree plots now work better with `gridGraphics` (thanks to @mikldk, #62).
+
+
 # pedtools 2.12.0
 
 ## New features
