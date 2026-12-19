@@ -19,7 +19,7 @@ test_that("ped() catches various input errors", {
   expect_error(ped(id, fid, mid, sex, famid=1:2, val = F), "`famid` must be a character string")
   expect_error(ped(id, fid, mid, sex, famid=NULL, val = F), "`famid` must be a character string")
 
-  expect_error(ped(c(1,2,1), fid, mid, sex, val = F), "Duplicated entry in `id` vector: 1")
+  expect_error(ped(c(1,2,1), fid, mid, sex, val = F), "Duplicated ID label: 1")
 
   expect_error(ped(letters[1:3], fid, mid, sex, val = F), "`fid` entry does not appear in `id` vector: 1")
   expect_error(ped(id, fid, letters[1:3], sex, val = F), "`mid` entry does not appear in `id` vector: a, b, c")

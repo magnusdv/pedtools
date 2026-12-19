@@ -111,14 +111,10 @@ ped = function(id, fid, mid, sex, famid = "", reorder = TRUE, validate = TRUE,
     stop2(sprintf("Incompatible input: length(id) = %d, but length(sex) = %d", n, length(sex)))
 
   # Coerce
-  id = as.character(id)
+  id = checkIDlabels(id) # check for missing or duplicated ids
   fid = as.character(fid)
   mid = as.character(mid)
   famid = as.character(famid)
-
-  # Duplicated IDs
-  if(anyDuplicated.default(id) > 0)
-    stop2("Duplicated entry in `id` vector: ", id[duplicated(id)])
 
   # Parental index vectors (integer).
   missing = c("", "0", NA)
@@ -181,10 +177,11 @@ ped = function(id, fid, mid, sex, famid = "", reorder = TRUE, validate = TRUE,
 #' @export
 #' @rdname ped
 singleton = function(id = 1, sex = 1, famid = "") {
-  if (length(id) != 1)
+  if(length(id) != 1)
     stop2("`id` must have length 1")
+  id = checkIDlabels(id)
   sex = validate_sex(sex, nInd = 1)
-  newPed(ID = as.character(id), FIDX = 0L, MIDX = 0L, SEX = sex, FAMID = famid)
+  newPed(ID = id, FIDX = 0L, MIDX = 0L, SEX = sex, FAMID = famid)
 }
 
 
@@ -192,7 +189,7 @@ singleton = function(id = 1, sex = 1, famid = "") {
 #' @rdname ped
 singletons = function(id, sex = 1) {
   n = length(id)
-  id = as.character(id)
+  id = checkIDlabels(id, allowDups = TRUE) # for back compatibility; not sure if important
   sex = validate_sex(sex, nInd = n)
 
   lapply(seq_len(n), function(i)
@@ -340,6 +337,22 @@ validatePed = function(x = NULL, id = x$ID, fid = NULL, mid = NULL, sex = x$SEX,
   invisible(NULL)
 }
 
+
+checkIDlabels = function(id, allowDups = FALSE) {
+  id = as.character(id)
+
+  missing = is.na(id) | id == ""
+  if(any(missing))
+    stop2("Missing ID label", if(length(id) > 1) paste(" in position", match(TRUE, missing)))
+
+  if(any(id == "0"))
+    stop2("Illegal ID label: 0")
+
+  if(!allowDups && anyDuplicated.default(id))
+    stop2("Duplicated ID label: ", unique(id[duplicated.default(id)]))
+
+  id
+}
 
 any_self_ancestry = function(id, fidx, midx) {
   n = length(id)

@@ -148,11 +148,7 @@ relabel = function(x, new = "asPlot", old = labels(x), reorder = FALSE,
       id[copy[keep]] = paste0(strrep("=", copyNo[keep]), id[orig[keep]])
   }
 
-  x$ID = id
-
-  # Duplicated IDs after relabelling?
-  if(anyDuplicated.default(id) > 0)
-    stop2("Duplicated ID label: ", unique(id[duplicated(id)]))
+  x$ID = checkIDlabels(id)
 
   # Replace `pedmembers` attribute of each marker
   if(hasMarkers(x))
